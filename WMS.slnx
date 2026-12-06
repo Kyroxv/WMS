@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WMS.Core/WMS.Core.csproj" />
+    <Project Path="src/WMS.Desktop/WMS.Desktop.csproj" />
+    <Project Path="src/WMS.Infrastructure/WMS.Infrastructure.csproj" />
+    <Project Path="src/WMS.Licensing.Api/WMS.Licensing.Api.csproj" />
+    <Project Path="src/WMS.Licensing.Contracts/WMS.Licensing.Contracts.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WMS.Core.Tests/WMS.Core.Tests.csproj" />
+    <Project Path="tests/WMS.Infrastructure.Tests/WMS.Infrastructure.Tests.csproj" />
+    <Project Path="tests/WMS.Licensing.Api.Tests/WMS.Licensing.Api.Tests.csproj" />
+  </Folder>
+</Solution>
