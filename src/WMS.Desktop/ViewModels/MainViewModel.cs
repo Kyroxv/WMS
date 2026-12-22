@@ -24,6 +24,19 @@ public partial class MainViewModel : ObservableObject
 
     public ObservableCollection<RdpProfile> Profiles { get; } = [];
 
+    // Navegação lateral
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsProfilesSection))]
+    [NotifyPropertyChangedFor(nameof(IsDiagnosticsSection))]
+    [NotifyPropertyChangedFor(nameof(IsLicenseSection))]
+    [NotifyPropertyChangedFor(nameof(IsSettingsSection))]
+    private string _activeSection = "Profiles";
+
+    public bool IsProfilesSection => ActiveSection == "Profiles";
+    public bool IsDiagnosticsSection => ActiveSection == "Diagnostics";
+    public bool IsLicenseSection => ActiveSection == "License";
+    public bool IsSettingsSection => ActiveSection == "Settings";
+
     [ObservableProperty]
     private RdpProfile? _selectedProfile;
 
@@ -32,6 +45,9 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty]
     private string _statusMessage = "Pronto.";
+
+    [ObservableProperty]
+    private bool _isStatusError;
 
     // Campos do formulário de perfil
     [ObservableProperty] private Guid _editingId;
@@ -95,6 +111,20 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
+    [RelayCommand]
+    private void Navigate(string section)
+    {
+        if (!string.IsNullOrWhiteSpace(section))
+        {
+            ActiveSection = section;
+        }
+    }
+
+    partial void OnSearchQueryChanged(string value)
+    {
+        _ = LoadProfilesAsync();
+    }
+
     partial void OnSelectedProfileChanged(RdpProfile? value)
     {
         if (value is null)
@@ -124,6 +154,12 @@ public partial class MainViewModel : ObservableObject
         HasSavedCredential = await _credentialVault.HasCredentialAsync(host);
     }
 
+    private void SetStatus(string message, bool isError = false)
+    {
+        StatusMessage = message;
+        IsStatusError = isError;
+    }
+
     [RelayCommand]
     private async Task LoadProfilesAsync()
     {
@@ -137,7 +173,7 @@ public partial class MainViewModel : ObservableObject
             Profiles.Add(item);
         }
 
-        StatusMessage = $"{Profiles.Count} perfil(is) carregado(s).";
+        SetStatus($"{Profiles.Count} perfil(is) disponível(eis).");
     }
 
     [RelayCommand]
@@ -158,7 +194,7 @@ public partial class MainViewModel : ObservableObject
         EditEnableCredSsp = true;
         EditNotes = string.Empty;
         HasSavedCredential = false;
-        StatusMessage = "Novo perfil pronto a preencher.";
+        SetStatus("Preencha os dados do novo perfil e clique em Guardar.");
     }
 
     [RelayCommand]
@@ -168,7 +204,7 @@ public partial class MainViewModel : ObservableObject
         var validation = _validator.Validate(profile);
         if (!validation.IsValid)
         {
-            StatusMessage = string.Join(" ", validation.Errors);
+            SetStatus(string.Join(" ", validation.Errors), isError: true);
             return;
         }
 
@@ -176,12 +212,12 @@ public partial class MainViewModel : ObservableObject
         if (existing is null)
         {
             await _profileRepo.AddAsync(profile);
-            StatusMessage = $"Perfil '{profile.Name}' criado com sucesso.";
+            SetStatus($"Perfil '{profile.Name}' criado com sucesso.");
         }
         else
         {
             await _profileRepo.UpdateAsync(profile);
-            StatusMessage = $"Perfil '{profile.Name}' atualizado com sucesso.";
+            SetStatus($"Perfil '{profile.Name}' atualizado com sucesso.");
         }
 
         await LoadProfilesAsync();
@@ -193,7 +229,7 @@ public partial class MainViewModel : ObservableObject
     {
         if (SelectedProfile is null)
         {
-            StatusMessage = "Selecione um perfil para eliminar.";
+            SetStatus("Selecione um perfil na lista para eliminar.", isError: true);
             return;
         }
 
@@ -202,7 +238,7 @@ public partial class MainViewModel : ObservableObject
         await _profileRepo.DeleteAsync(id);
         NewProfile();
         await LoadProfilesAsync();
-        StatusMessage = $"Perfil '{name}' eliminado.";
+        SetStatus($"Perfil '{name}' eliminado.");
     }
 
     [RelayCommand]
@@ -212,7 +248,7 @@ public partial class MainViewModel : ObservableObject
         var validation = _validator.Validate(profile);
         if (!validation.IsValid)
         {
-            StatusMessage = string.Join(" ", validation.Errors);
+            SetStatus(string.Join(" ", validation.Errors), isError: true);
             return;
         }
 
@@ -224,11 +260,11 @@ public partial class MainViewModel : ObservableObject
                 await _profileRepo.MarkConnectedAsync(SelectedProfile.Id, DateTimeOffset.UtcNow);
             }
 
-            StatusMessage = $"Ligação RDP iniciada para {profile.GetFullAddress()}.";
+            SetStatus($"Ligação RDP iniciada para {profile.GetFullAddress()}.");
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Erro ao lançar RDP: {ex.Message}";
+            SetStatus($"Erro ao lançar RDP: {ex.Message}", isError: true);
         }
     }
 
@@ -236,7 +272,13 @@ public partial class MainViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(EditHost) || string.IsNullOrWhiteSpace(EditUsername))
         {
-            StatusMessage = "Preencha o endereço (Host) e o utilizador antes de guardar a credencial.";
+            SetStatus("Preencha o Endereço (Host) e o Utilizador antes de guardar a credencial.", isError: true);
+            return;
+        }
+
+        if (string.IsNullOrEmpty(password))
+        {
+            SetStatus("Introduza a palavra-passe antes de guardar no Cofre Windows.", isError: true);
             return;
         }
 
@@ -246,11 +288,11 @@ public partial class MainViewModel : ObservableObject
             var formattedUser = profile.GetFormattedUsername() ?? EditUsername.Trim();
             await _credentialVault.SaveCredentialAsync(EditHost, formattedUser, password);
             HasSavedCredential = true;
-            StatusMessage = $"Credencial guardada de forma segura no Windows Credential Manager para {EditHost}.";
+            SetStatus($"Credencial guardada de forma segura no Windows Credential Manager para {EditHost}.");
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Erro ao guardar credencial: {ex.Message}";
+            SetStatus($"Erro ao guardar credencial: {ex.Message}", isError: true);
         }
     }
 
@@ -264,7 +306,7 @@ public partial class MainViewModel : ObservableObject
 
         await _credentialVault.DeleteCredentialAsync(EditHost);
         HasSavedCredential = false;
-        StatusMessage = $"Credencial removida do Windows Credential Manager para {EditHost}.";
+        SetStatus($"Credencial removida do Cofre Windows para {EditHost}.");
     }
 
     public async Task ExportRdpToPathAsync(string filePath)
@@ -273,12 +315,12 @@ public partial class MainViewModel : ObservableObject
         var validation = _validator.Validate(profile);
         if (!validation.IsValid)
         {
-            StatusMessage = string.Join(" ", validation.Errors);
+            SetStatus(string.Join(" ", validation.Errors), isError: true);
             return;
         }
 
         await _rdpLauncher.ExportRdpFileAsync(profile, filePath);
-        StatusMessage = $"Ficheiro .rdp exportado para: {filePath}";
+        SetStatus($"Ficheiro .rdp exportado para: {filePath}");
     }
 
     public async Task ImportRdpFromPathAsync(string filePath)
@@ -289,28 +331,28 @@ public partial class MainViewModel : ObservableObject
         await _profileRepo.AddAsync(imported);
         await LoadProfilesAsync();
         SelectedProfile = Profiles.FirstOrDefault(p => p.Id == imported.Id);
-        StatusMessage = $"Perfil '{imported.Name}' importado de {Path.GetFileName(filePath)}.";
+        SetStatus($"Perfil '{imported.Name}' importado com sucesso.");
     }
 
     [RelayCommand]
     private async Task RunCompatibilityCheckAsync()
     {
         CompatibilityReport = await _compatibilityChecker.CheckAsync();
-        StatusMessage = "Diagnóstico de compatibilidade atualizado.";
+        SetStatus("Diagnóstico de compatibilidade atualizado.");
     }
 
     [RelayCommand]
     private async Task ActivateLicenseAsync()
     {
         LicenseStatus = await _licenseService.ActivateAsync(LicenseKeyInput);
-        StatusMessage = LicenseStatus.Message;
+        SetStatus(LicenseStatus.Message, isError: !LicenseStatus.IsUsable);
     }
 
     [RelayCommand]
     private async Task ValidateLicenseAsync()
     {
         LicenseStatus = await _licenseService.ValidateAsync(forceOnline: true);
-        StatusMessage = LicenseStatus.Message;
+        SetStatus(LicenseStatus.Message, isError: !LicenseStatus.IsUsable);
     }
 
     private async Task LoadSettingsAsync()
@@ -330,7 +372,7 @@ public partial class MainViewModel : ObservableObject
             AutoCheckSystemCompatibility = AutoCheckCompatibility,
             MinimizeToTrayOnLaunch = MinimizeToTrayOnLaunch
         });
-        StatusMessage = "Definições guardadas com sucesso.";
+        SetStatus("Definições guardadas com sucesso.");
     }
 
     private RdpProfile BuildProfileFromForm() => new()
