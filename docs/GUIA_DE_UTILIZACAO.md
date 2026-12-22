@@ -84,7 +84,35 @@ Na secção **Licença**:
 
 ---
 
-## 7. Resolução de Problemas Comuns
+## 7. Instalação Automatizada e Ambiente Virtual de Testes
+
+### Assistente de Instalação (`Instalar-WMS.ps1`)
+O pacote de download do WMS inclui o script **`Instalar-WMS.ps1`** (também disponível em `scripts/Instalar-WMS.ps1`), que automatiza:
+1. A instalação de `WMS.Desktop.exe` em `%LOCALAPPDATA%\WMS\App` e a criação de um atalho **WMS** no Ambiente de Trabalho.
+2. A verificação passiva da edição do Windows e do cliente oficial `mstsc.exe`.
+3. A instalação opcional e automática do **Oracle VirtualBox** (via `winget`) caso queira criar um computador virtual local para testar ligações RDP reais.
+
+Para executar o assistente, clique com o botão direito em `Instalar-WMS.ps1` → **Executar com o PowerShell** (ou corra `.\Instalar-WMS.ps1` no PowerShell).
+
+### Como testar com um Computador Virtual (VM) real
+1. **VirtualBox + Ubuntu com `xrdp` (Recomendado — funciona em Windows Home e Pro):**
+   - Instale o VirtualBox (automaticamente pelo `Instalar-WMS.ps1` ou em https://www.virtualbox.org/).
+   - Crie uma VM com Ubuntu/Linux Mint (2 GB RAM, 20 GB disco) com rede em modo **Placa em modo Bridge (Bridged Adapter)**.
+   - Dentro do Ubuntu, abra o Terminal e instale o servidor RDP:
+     ```bash
+     sudo apt update && sudo apt install -y xrdp
+     sudo systemctl enable --now xrdp
+     hostname -I
+     ```
+   - Use o IP devolvido por `hostname -I` no WMS e clique em **▶ Ligar Agora**.
+2. **Hyper-V (Windows Pro / Enterprise):**
+   - Ative o **Hyper-V** em *Ativar ou desativar funcionalidades do Windows* e crie uma VM Windows 10/11 com Ambiente de Trabalho Remoto ativo.
+3. **Outro PC na mesma rede Wi-Fi:**
+   - Ative o *Ambiente de Trabalho Remoto* nas Definições do segundo PC (Windows Pro) e ligue-se ao IP local dele através do WMS.
+
+---
+
+## 8. Resolução de Problemas Comuns
 
 - **`No .NET SDKs were found` ao correr `dotnet run`:** instale o .NET 10 SDK (`winget install Microsoft.DotNet.SDK.10`) e reinicie o PowerShell.
-- **Erro ao ligar ao computador remoto:** confirme que o computador de destino tem o Ambiente de Trabalho Remoto ativado, está acessível na rede e que a porta (padrão `3389`) não está bloqueada na firewall.
+- **Erro ao ligar ao computador remoto:** confirme que o computador de destino existe, tem o Ambiente de Trabalho Remoto (ou `xrdp`) ativo, está acessível na rede e que a porta (padrão `3389`) não está bloqueada na firewall.

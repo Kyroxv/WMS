@@ -52,6 +52,7 @@ jobs:
             -p:DebugSymbols=false `
             -o $outDir
           Copy-Item docs/GUIA_DE_UTILIZACAO.md $outDir/
+          Copy-Item scripts/Instalar-WMS.ps1 $outDir/
           Compress-Archive -Path $outDir -DestinationPath "dist/WMS-${{ steps.meta.outputs.tag }}-win-x64.zip" -Force
 
       - name: Upload asset to GitHub Release
