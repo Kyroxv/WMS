@@ -6,17 +6,17 @@
         Width="1120"
         MinHeight="600"
         MinWidth="920"
-        Background="{StaticResource AppBackgroundBrush}"
+        Background="{DynamicResource AppBackgroundBrush}"
         FontFamily="Segoe UI"
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="225" />
+            <ColumnDefinition Width="230" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
         <!-- BARRA LATERAL DE NAVEGAÇÃO -->
-        <Border Grid.Column="0" Background="{StaticResource SidebarBrush}">
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}">
             <DockPanel LastChildFill="True">
                 <!-- Logo / Título -->
                 <StackPanel DockPanel.Dock="Top" Margin="18,22,18,20">
@@ -24,18 +24,31 @@
                     <TextBlock Text="Gestor RDP para Windows" Foreground="#94A3B8" FontSize="12" Margin="0,2,0,0" />
                 </StackPanel>
 
-                <!-- Estado rápido da licença no rodapé da barra lateral -->
-                <Border DockPanel.Dock="Bottom"
-                        Background="#1E293B"
-                        CornerRadius="8"
-                        Padding="12"
-                        Margin="12,0,12,14">
-                    <StackPanel>
-                        <TextBlock Text="LICENÇA" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" />
-                        <TextBlock Text="{Binding LicenseStatus.State, FallbackValue=Unlicensed}"
-                                   Foreground="White" FontSize="13" FontWeight="SemiBold" Margin="0,2,0,0" />
-                    </StackPanel>
-                </Border>
+                <!-- Rodapé: Seletor rápido de Tema + Estado da Licença -->
+                <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,14">
+                    <Border Background="{DynamicResource SidebarCardBrush}"
+                            CornerRadius="8"
+                            Padding="12"
+                            Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock Text="TEMA" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6" />
+                            <ComboBox ItemsSource="{Binding AvailableThemes}"
+                                      SelectedItem="{Binding SelectedTheme}"
+                                      Padding="8,5"
+                                      FontSize="12" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource SidebarCardBrush}"
+                            CornerRadius="8"
+                            Padding="12">
+                        <StackPanel>
+                            <TextBlock Text="LICENÇA" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" />
+                            <TextBlock Text="{Binding LicenseStatus.State, FallbackValue=Unlicensed}"
+                                       Foreground="White" FontSize="13" FontWeight="SemiBold" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
 
                 <!-- Botões de Navegação -->
                 <StackPanel>
@@ -59,13 +72,13 @@
         <DockPanel Grid.Column="1">
             <!-- Barra de estado inferior -->
             <Border DockPanel.Dock="Bottom"
-                    Background="#FFFFFF"
-                    BorderBrush="{StaticResource BorderBrushLight}"
+                    Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource BorderBrushLight}"
                     BorderThickness="0,1,0,0"
                     Padding="18,8">
                 <TextBlock Text="{Binding StatusMessage}"
                            FontSize="12"
-                           Foreground="{StaticResource TextMutedBrush}" />
+                           Foreground="{DynamicResource TextMutedBrush}" />
             </Border>
 
             <!-- ÁREA DAS SECÇÕES -->
@@ -84,10 +97,10 @@
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Top">
                                 <TextBlock Text="Os Meus Perfis" FontSize="16" FontWeight="Bold"
-                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                                           Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
 
                                 <TextBlock Text="Pesquisar por nome, host ou utilizador"
-                                           FontSize="11" Foreground="{StaticResource TextMutedBrush}" />
+                                           FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
                                 <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" />
 
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
@@ -107,8 +120,8 @@
                                      HorizontalContentAlignment="Stretch">
                                 <ListBox.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Background="#F8FAFC"
-                                                BorderBrush="#E2E8F0"
+                                        <Border Background="{DynamicResource CardSubtleBrush}"
+                                                BorderBrush="{DynamicResource BorderBrushLight}"
                                                 BorderThickness="1"
                                                 CornerRadius="8"
                                                 Padding="12,9"
@@ -117,8 +130,8 @@
                                                 <TextBlock Text="{Binding Name}"
                                                            FontWeight="SemiBold"
                                                            FontSize="13"
-                                                           Foreground="#0F172A" />
-                                                <TextBlock FontSize="12" Foreground="#64748B" Margin="0,2,0,0">
+                                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0">
                                                     <Run Text="{Binding Host}" />
                                                     <Run Text=":" />
                                                     <Run Text="{Binding Port}" />
@@ -154,9 +167,9 @@
 
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="Detalhes da Ligação" FontSize="18" FontWeight="Bold"
-                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Text="Configure o computador remoto e ligue com um clique."
-                                               FontSize="12" Foreground="{StaticResource TextMutedBrush}" />
+                                               FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
                                 </StackPanel>
                             </DockPanel>
 
@@ -164,7 +177,7 @@
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="1. Ligação" FontSize="14" FontWeight="Bold"
-                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
 
                                     <TextBlock Text="Nome do Perfil *" FontSize="12" FontWeight="SemiBold" />
                                     <TextBox Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" />
@@ -207,9 +220,9 @@
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="2. Credenciais Seguras (Cofre Windows)" FontSize="14" FontWeight="Bold"
-                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Text="A palavra-passe é guardada diretamente no Windows Credential Manager — nunca em texto simples."
-                                               FontSize="12" Foreground="{StaticResource TextMutedBrush}" Margin="0,2,0,10" />
+                                               FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,10" />
 
                                     <TextBlock Text="Palavra-passe" FontSize="12" FontWeight="SemiBold" />
                                     <PasswordBox x:Name="CredentialPasswordBox" />
@@ -234,7 +247,7 @@
                             <Border Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="3. Ecrã, Recursos e Segurança" FontSize="14" FontWeight="Bold"
-                                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,10" />
+                                               Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,10" />
 
                                     <WrapPanel>
                                         <CheckBox Content="Ecrã inteiro" IsChecked="{Binding EditUseFullScreen}" />
@@ -259,9 +272,9 @@
                               VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="760" HorizontalAlignment="Left">
                         <TextBlock Text="Diagnóstico de Compatibilidade Windows" FontSize="20" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
                         <TextBlock Text="Inspeção apenas de leitura das funcionalidades RDP oficialmente suportadas pelo seu Windows."
-                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,14" />
+                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,14" />
 
                         <Button Style="{StaticResource PrimaryButtonStyle}"
                                 Content="Atualizar Diagnóstico"
@@ -302,13 +315,18 @@
                             </StackPanel>
                         </Border>
 
-                        <Border Style="{StaticResource CardStyle}" Background="#FFFBEB" BorderBrush="#FDE68A">
+                        <Border Style="{StaticResource CardStyle}"
+                                Background="{DynamicResource WarningBgBrush}"
+                                BorderBrush="{DynamicResource WarningBorderBrush}">
                             <StackPanel>
-                                <TextBlock Text="Avisos e Recomendações" FontSize="14" FontWeight="Bold" Foreground="#92400E" Margin="0,0,0,6" />
+                                <TextBlock Text="Avisos e Recomendações" FontSize="14" FontWeight="Bold"
+                                           Foreground="{DynamicResource WarningTitleBrush}" Margin="0,0,0,6" />
                                 <ItemsControl ItemsSource="{Binding CompatibilityReport.Warnings}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding}" Foreground="#B45309" TextWrapping="Wrap" Margin="0,3" />
+                                            <TextBlock Text="{Binding}"
+                                                       Foreground="{DynamicResource WarningTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,3" />
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
@@ -322,9 +340,9 @@
                               VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="640" HorizontalAlignment="Left">
                         <TextBlock Text="Licença WMS" FontSize="20" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
                         <TextBlock Text="Ativação segura por chave. Nenhum dado das suas ligações RDP é enviado para o servidor."
-                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,14" />
+                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,14" />
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
@@ -362,12 +380,21 @@
                               VerticalScrollBarVisibility="Auto">
                     <StackPanel MaxWidth="640" HorizontalAlignment="Left">
                         <TextBlock Text="Definições" FontSize="20" FontWeight="Bold"
-                                   Foreground="{StaticResource TextPrimaryBrush}" />
-                        <TextBlock Text="Personalize o comportamento local do WMS."
-                                   FontSize="13" Foreground="{StaticResource TextMutedBrush}" Margin="0,4,0,14" />
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Personalize o aspeto e o comportamento local do WMS."
+                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,14" />
 
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
+                                <TextBlock Text="Tema da Aplicação" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <ComboBox ItemsSource="{Binding AvailableThemes}"
+                                          SelectedItem="{Binding SelectedTheme}"
+                                          Padding="10,7"
+                                          FontSize="13"
+                                          Width="240"
+                                          HorizontalAlignment="Left"
+                                          Margin="0,0,0,14" />
+
                                 <TextBlock Text="Pasta padrão para exportação de ficheiros .rdp" FontSize="12" FontWeight="SemiBold" />
                                 <TextBox Text="{Binding DefaultExportDirectory, UpdateSourceTrigger=PropertyChanged}" />
 

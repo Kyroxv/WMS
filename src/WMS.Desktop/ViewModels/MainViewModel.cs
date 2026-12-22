@@ -73,10 +73,18 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string _licenseKeyInput = string.Empty;
     [ObservableProperty] private LicenseStatusInfo? _licenseStatus;
 
-    // Definições
+    // Definições e Temas
+    public IReadOnlyList<string> AvailableThemes => Services.ThemeManager.AvailableThemes;
+
+    [ObservableProperty] private string _selectedTheme = "Claro";
     [ObservableProperty] private string _defaultExportDirectory = string.Empty;
     [ObservableProperty] private bool _autoCheckCompatibility = true;
     [ObservableProperty] private bool _minimizeToTrayOnLaunch;
+
+    partial void OnSelectedThemeChanged(string value)
+    {
+        Services.ThemeManager.ApplyTheme(value);
+    }
 
     public MainViewModel(
         IRdpProfileRepository profileRepo,
@@ -361,6 +369,10 @@ public partial class MainViewModel : ObservableObject
         DefaultExportDirectory = settings.DefaultRdpExportDirectory ?? string.Empty;
         AutoCheckCompatibility = settings.AutoCheckSystemCompatibility;
         MinimizeToTrayOnLaunch = settings.MinimizeToTrayOnLaunch;
+        SelectedTheme = Services.ThemeManager.AvailableThemes.Contains(settings.Theme)
+            ? settings.Theme
+            : "Claro";
+        Services.ThemeManager.ApplyTheme(SelectedTheme);
     }
 
     [RelayCommand]
@@ -370,9 +382,10 @@ public partial class MainViewModel : ObservableObject
         {
             DefaultRdpExportDirectory = string.IsNullOrWhiteSpace(DefaultExportDirectory) ? null : DefaultExportDirectory.Trim(),
             AutoCheckSystemCompatibility = AutoCheckCompatibility,
-            MinimizeToTrayOnLaunch = MinimizeToTrayOnLaunch
+            MinimizeToTrayOnLaunch = MinimizeToTrayOnLaunch,
+            Theme = SelectedTheme
         });
-        SetStatus("Definições guardadas com sucesso.");
+        SetStatus($"Definições e tema '{SelectedTheme}' guardados com sucesso.");
     }
 
     private RdpProfile BuildProfileFromForm() => new()
