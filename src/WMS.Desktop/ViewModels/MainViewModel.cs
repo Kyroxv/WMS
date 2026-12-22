@@ -77,6 +77,10 @@ public partial class MainViewModel : ObservableObject
 
     // Definições e Temas
     public IReadOnlyList<string> AvailableThemes => Services.ThemeManager.AvailableThemes;
+    public string AppVersion => typeof(MainViewModel).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+    public string AppDataDirectory => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "WMS");
 
     [ObservableProperty] private string _selectedTheme = "Claro";
     [ObservableProperty] private string _defaultExportDirectory = string.Empty;

@@ -24,31 +24,18 @@
                     <TextBlock Text="Gestor RDP para Windows" Foreground="#94A3B8" FontSize="12" Margin="0,2,0,0" />
                 </StackPanel>
 
-                <!-- Rodapé: Seletor rápido de Tema + Estado da Licença -->
-                <StackPanel DockPanel.Dock="Bottom" Margin="12,0,12,14">
-                    <Border Background="{DynamicResource SidebarCardBrush}"
-                            CornerRadius="8"
-                            Padding="12"
-                            Margin="0,0,0,10">
-                        <StackPanel>
-                            <TextBlock Text="TEMA" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" Margin="0,0,0,6" />
-                            <ComboBox ItemsSource="{Binding AvailableThemes}"
-                                      SelectedItem="{Binding SelectedTheme}"
-                                      Padding="8,5"
-                                      FontSize="12" />
-                        </StackPanel>
-                    </Border>
-
-                    <Border Background="{DynamicResource SidebarCardBrush}"
-                            CornerRadius="8"
-                            Padding="12">
-                        <StackPanel>
-                            <TextBlock Text="LICENÇA" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" />
-                            <TextBlock Text="{Binding LicenseStatus.State, FallbackValue=Unlicensed}"
-                                       Foreground="White" FontSize="13" FontWeight="SemiBold" Margin="0,2,0,0" />
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                <!-- Rodapé: Estado rápido da Licença -->
+                <Border DockPanel.Dock="Bottom"
+                        Background="{DynamicResource SidebarCardBrush}"
+                        CornerRadius="8"
+                        Padding="12"
+                        Margin="12,0,12,14">
+                    <StackPanel>
+                        <TextBlock Text="LICENÇA" Foreground="#94A3B8" FontSize="10" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding LicenseStatus.State, FallbackValue=Unlicensed}"
+                                   Foreground="White" FontSize="13" FontWeight="SemiBold" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Border>
 
                 <!-- Botões de Navegação -->
                 <StackPanel>
@@ -381,36 +368,80 @@
                 <!-- ==================== SECÇÃO 4: DEFINIÇÕES ==================== -->
                 <ScrollViewer Visibility="{Binding IsSettingsSection, Converter={StaticResource BoolToVis}}"
                               VerticalScrollBarVisibility="Auto">
-                    <StackPanel MaxWidth="640" HorizontalAlignment="Left">
-                        <TextBlock Text="Definições" FontSize="20" FontWeight="Bold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
-                        <TextBlock Text="Personalize o aspeto e o comportamento local do WMS."
-                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,14" />
+                    <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+                        <DockPanel Margin="0,0,0,14">
+                            <Button DockPanel.Dock="Right"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Content="Guardar Definições"
+                                    Margin="0"
+                                    Command="{Binding SaveSettingsCommand}" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="Definições" FontSize="20" FontWeight="Bold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <TextBlock Text="Centralize a aparência, comportamento das ligações RDP e dados locais."
+                                           FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </DockPanel>
 
+                        <!-- Cartão 1: Aparência e Tema -->
                         <Border Style="{StaticResource CardStyle}">
                             <StackPanel>
-                                <TextBlock Text="Tema da Aplicação" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <TextBlock Text="Aparência e Tema" FontSize="14" FontWeight="Bold" Margin="0,0,0,4" />
+                                <TextBlock Text="Escolha o tema visual da aplicação (altera imediatamente)."
+                                           FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,10" />
+
                                 <ComboBox ItemsSource="{Binding AvailableThemes}"
                                           SelectedItem="{Binding SelectedTheme}"
                                           Padding="10,7"
                                           FontSize="13"
-                                          Width="240"
-                                          HorizontalAlignment="Left"
-                                          Margin="0,0,0,14" />
+                                          Width="260"
+                                          HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Cartão 2: Ligações RDP e Ficheiros -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Ligações RDP e Ficheiros" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" />
 
                                 <TextBlock Text="Pasta padrão para exportação de ficheiros .rdp" FontSize="12" FontWeight="SemiBold" />
-                                <TextBox Text="{Binding DefaultExportDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="Procurar..."
+                                            Margin="8,4,0,12"
+                                            Click="OnBrowseExportDirectoryClick" />
+                                    <TextBox Text="{Binding DefaultExportDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                                </DockPanel>
 
-                                <CheckBox Content="Verificar compatibilidade do Windows automaticamente no arranque"
-                                          IsChecked="{Binding AutoCheckCompatibility}" />
-                                <CheckBox Content="Minimizar janela ao iniciar uma ligação RDP"
+                                <CheckBox Content="Minimizar janela do WMS ao iniciar uma ligação RDP"
                                           IsChecked="{Binding MinimizeToTrayOnLaunch}" />
+                            </StackPanel>
+                        </Border>
 
-                                <Button Style="{StaticResource PrimaryButtonStyle}"
-                                        Content="Guardar Definições"
-                                        Command="{Binding SaveSettingsCommand}"
-                                        HorizontalAlignment="Left"
-                                        Margin="0,8,0,0" />
+                        <!-- Cartão 3: Sistema, Arranque e Dados Locais -->
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Sistema e Dados Locais" FontSize="14" FontWeight="Bold" Margin="0,0,0,10" />
+
+                                <CheckBox Content="Verificar compatibilidade RDP do Windows automaticamente no arranque"
+                                          IsChecked="{Binding AutoCheckCompatibility}" />
+
+                                <TextBlock FontSize="12" Foreground="{DynamicResource TextMutedBrush}" Margin="0,6,0,8">
+                                    <Run Text="Pasta de dados locais (SQLite + licença cifrada): " FontWeight="SemiBold" />
+                                    <Run Text="{Binding AppDataDirectory, Mode=OneWay}" />
+                                </TextBlock>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource SecondaryButtonStyle}"
+                                            Content="Abrir Pasta de Dados"
+                                            Click="OnOpenAppDataFolderClick" />
+                                    <TextBlock VerticalAlignment="Center" FontSize="12"
+                                               Foreground="{DynamicResource TextMutedBrush}" Margin="8,0,0,0">
+                                        <Run Text="Versão WMS: " />
+                                        <Run Text="{Binding AppVersion, Mode=OneWay}" FontWeight="SemiBold" />
+                                    </TextBlock>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </StackPanel>

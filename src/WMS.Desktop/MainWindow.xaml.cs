@@ -50,4 +50,28 @@ public partial class MainWindow : Window
             await _viewModel.ImportRdpFromPathAsync(dialog.FileName);
         }
     }
+
+    private void OnBrowseExportDirectoryClick(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFolderDialog
+        {
+            Title = "Escolha a pasta padrão para exportar ficheiros .rdp"
+        };
+
+        if (dialog.ShowDialog() == true)
+        {
+            _viewModel.DefaultExportDirectory = dialog.FolderName;
+        }
+    }
+
+    private void OnOpenAppDataFolderClick(object sender, RoutedEventArgs e)
+    {
+        var dir = _viewModel.AppDataDirectory;
+        System.IO.Directory.CreateDirectory(dir);
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+        {
+            FileName = dir,
+            UseShellExecute = true
+        });
+    }
 }
