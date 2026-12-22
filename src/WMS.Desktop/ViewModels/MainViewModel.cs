@@ -30,12 +30,14 @@ public partial class MainViewModel : ObservableObject
     [NotifyPropertyChangedFor(nameof(IsDiagnosticsSection))]
     [NotifyPropertyChangedFor(nameof(IsLicenseSection))]
     [NotifyPropertyChangedFor(nameof(IsSettingsSection))]
+    [NotifyPropertyChangedFor(nameof(IsHelpSection))]
     private string _activeSection = "Profiles";
 
     public bool IsProfilesSection => ActiveSection == "Profiles";
     public bool IsDiagnosticsSection => ActiveSection == "Diagnostics";
     public bool IsLicenseSection => ActiveSection == "License";
     public bool IsSettingsSection => ActiveSection == "Settings";
+    public bool IsHelpSection => ActiveSection == "Help";
 
     [ObservableProperty]
     private RdpProfile? _selectedProfile;

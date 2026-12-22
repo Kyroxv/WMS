@@ -2,6 +2,8 @@
 
 Aplicação desktop para Windows concebida para simplificar e centralizar a configuração, gestão e utilização das funcionalidades de **Remote Desktop Protocol (RDP)** oficialmente suportadas pelo Windows.
 
+> 📖 **Guia de Utilização:** consulte [docs/GUIA_DE_UTILIZACAO.md](docs/GUIA_DE_UTILIZACAO.md) para instruções passo a passo de instalação, configuração de perfis, credenciais seguras e temas.
+
 ## Arquitetura da Solução
 
 | Projeto | Responsabilidade |

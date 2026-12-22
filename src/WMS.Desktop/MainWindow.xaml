@@ -64,6 +64,9 @@
                     <Button Style="{StaticResource NavButtonStyle}"
                             Command="{Binding NavigateCommand}" CommandParameter="Settings"
                             Content="⚙️   Definições" />
+                    <Button Style="{StaticResource NavButtonStyle}"
+                            Command="{Binding NavigateCommand}" CommandParameter="Help"
+                            Content="❓   Guia / Ajuda" />
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -408,6 +411,61 @@
                                         Command="{Binding SaveSettingsCommand}"
                                         HorizontalAlignment="Left"
                                         Margin="0,8,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- ==================== SECÇÃO 5: GUIA / AJUDA ==================== -->
+                <ScrollViewer Visibility="{Binding IsHelpSection, Converter={StaticResource BoolToVis}}"
+                              VerticalScrollBarVisibility="Auto">
+                    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                        <TextBlock Text="Guia Rápido de Utilização" FontSize="20" FontWeight="Bold"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="Instruções simples para começar a usar o WMS em poucos segundos."
+                                   FontSize="13" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,14" />
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="1. Criar e Ligar a um Computador Remoto" FontSize="14" FontWeight="Bold" Margin="0,0,0,6" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Vá a 'Perfis RDP' e clique em '+ Novo Perfil'." />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Preencha o Nome (ex.: PC Trabalho), o Endereço IP ou Hostname e a Porta (padrão 3389)." />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Clique em 'Guardar' e depois em '▶ Ligar Agora' para abrir a sessão no cliente oficial do Windows (mstsc.exe)." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="2. Guardar Palavras-passe em Segurança" FontSize="14" FontWeight="Bold" Margin="0,0,0,6" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Preencha o Endereço (Host) e o Utilizador, escreva a palavra-passe na secção '2. Credenciais Seguras' e clique em 'Guardar no Cofre Windows'." />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• O WMS nunca guarda palavras-passe em texto simples nem nos ficheiros .rdp — tudo fica protegido no Windows Credential Manager." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="3. Importar e Exportar Ficheiros .rdp" FontSize="14" FontWeight="Bold" Margin="0,0,0,6" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Já tem ficheiros .rdp no PC? Use 'Importar .rdp' na lista de perfis para os trazer para o WMS." />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Precisa de partilhar uma configuração? Selecione o perfil e clique em 'Exportar .rdp'." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="4. Diagnóstico, Temas e Licença" FontSize="14" FontWeight="Bold" Margin="0,0,0,6" />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Diagnóstico: mostra se o seu Windows suporta cliente e servidor RDP (nota: Windows Home suporta apenas ligar-se a outros PCs)." />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Temas: troque instantaneamente entre Claro, Escuro, Meia-Noite e Oceano no seletor no fundo da barra lateral." />
+                                <TextBlock TextWrapping="Wrap" Margin="0,2"
+                                           Text="• Licença: ative a sua chave na aba 'Licença'. O servidor nunca recebe os seus IPs, credenciais ou histórico de ligações." />
                             </StackPanel>
                         </Border>
                     </StackPanel>
