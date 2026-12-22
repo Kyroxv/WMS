@@ -4,15 +4,15 @@ using System.Windows.Media;
 namespace WMS.Desktop.Services;
 
 /// <summary>
-/// Gere os temas visuais da aplicação WMS com troca instantânea em tempo de execução.
+/// Gere os temas visuais do WMS (incluindo o tema Obsidian inspirado em clientes modernos de hardware).
 /// </summary>
 public static class ThemeManager
 {
     public static IReadOnlyList<string> AvailableThemes { get; } =
     [
+        "Obsidian",
         "Claro",
         "Escuro",
-        "Meia-Noite",
         "Oceano"
     ];
 
@@ -26,10 +26,10 @@ public static class ThemeManager
 
         var palette = themeName switch
         {
+            "Claro" or "Light" => LightPalette(),
             "Escuro" or "Dark" => DarkPalette(),
-            "Meia-Noite" or "Midnight" => MidnightPalette(),
             "Oceano" or "Ocean" => OceanPalette(),
-            _ => LightPalette()
+            _ => ObsidianPalette()
         };
 
         foreach (var (key, hex) in palette)
@@ -38,27 +38,56 @@ public static class ThemeManager
         }
     }
 
+    private static Dictionary<string, string> ObsidianPalette() => new()
+    {
+        ["TopBarBrush"] = "#0A0C0F",
+        ["AppBackgroundBrush"] = "#0B0E12",
+        ["SidebarBrush"] = "#0E1116",
+        ["SidebarHoverBrush"] = "#1B2029",
+        ["SidebarCardBrush"] = "#151921",
+        ["CardBrush"] = "#141820",
+        ["CardSubtleBrush"] = "#1A1F2A",
+        ["BorderBrushLight"] = "#242A36",
+        ["InputBackgroundBrush"] = "#0D1016",
+        ["InputBorderBrush"] = "#2E3545",
+        ["PrimaryBrush"] = "#FF6B2C",
+        ["PrimaryHoverBrush"] = "#E85A1E",
+        ["SecondaryButtonBrush"] = "#1C212B",
+        ["SecondaryButtonHoverBrush"] = "#282F3D",
+        ["DangerBrush"] = "#FB7185",
+        ["DangerBackgroundBrush"] = "#31121A",
+        ["DangerHoverBrush"] = "#4C1926",
+        ["DangerBorderBrush"] = "#6E2335",
+        ["TextPrimaryBrush"] = "#F3F4F6",
+        ["TextMutedBrush"] = "#9CA3AF",
+        ["WarningBgBrush"] = "#291D0B",
+        ["WarningBorderBrush"] = "#5C3D12",
+        ["WarningTitleBrush"] = "#FCD34D",
+        ["WarningTextBrush"] = "#FDE68A"
+    };
+
     private static Dictionary<string, string> LightPalette() => new()
     {
+        ["TopBarBrush"] = "#0F172A",
         ["AppBackgroundBrush"] = "#F1F5F9",
         ["SidebarBrush"] = "#0F172A",
         ["SidebarHoverBrush"] = "#1E293B",
         ["SidebarCardBrush"] = "#1E293B",
         ["CardBrush"] = "#FFFFFF",
         ["CardSubtleBrush"] = "#F8FAFC",
-        ["BorderBrushLight"] = "#E2E8F0",
+        ["BorderBrushLight"] = "#CBD5E1",
         ["InputBackgroundBrush"] = "#FFFFFF",
-        ["InputBorderBrush"] = "#CBD5E1",
+        ["InputBorderBrush"] = "#94A3B8",
         ["PrimaryBrush"] = "#2563EB",
         ["PrimaryHoverBrush"] = "#1D4ED8",
         ["SecondaryButtonBrush"] = "#FFFFFF",
-        ["SecondaryButtonHoverBrush"] = "#F8FAFC",
+        ["SecondaryButtonHoverBrush"] = "#E2E8F0",
         ["DangerBrush"] = "#DC2626",
         ["DangerBackgroundBrush"] = "#FEF2F2",
         ["DangerHoverBrush"] = "#FEE2E2",
-        ["DangerBorderBrush"] = "#FECACA",
+        ["DangerBorderBrush"] = "#FCA5A5",
         ["TextPrimaryBrush"] = "#0F172A",
-        ["TextMutedBrush"] = "#64748B",
+        ["TextMutedBrush"] = "#475569",
         ["WarningBgBrush"] = "#FFFBEB",
         ["WarningBorderBrush"] = "#FDE68A",
         ["WarningTitleBrush"] = "#92400E",
@@ -67,6 +96,7 @@ public static class ThemeManager
 
     private static Dictionary<string, string> DarkPalette() => new()
     {
+        ["TopBarBrush"] = "#020617",
         ["AppBackgroundBrush"] = "#0B1120",
         ["SidebarBrush"] = "#020617",
         ["SidebarHoverBrush"] = "#1E293B",
@@ -92,35 +122,9 @@ public static class ThemeManager
         ["WarningTextBrush"] = "#FDE047"
     };
 
-    private static Dictionary<string, string> MidnightPalette() => new()
-    {
-        ["AppBackgroundBrush"] = "#09090B",
-        ["SidebarBrush"] = "#000000",
-        ["SidebarHoverBrush"] = "#18181B",
-        ["SidebarCardBrush"] = "#18181B",
-        ["CardBrush"] = "#18181B",
-        ["CardSubtleBrush"] = "#09090B",
-        ["BorderBrushLight"] = "#27272A",
-        ["InputBackgroundBrush"] = "#09090B",
-        ["InputBorderBrush"] = "#3F3F46",
-        ["PrimaryBrush"] = "#6366F1",
-        ["PrimaryHoverBrush"] = "#4F46E5",
-        ["SecondaryButtonBrush"] = "#27272A",
-        ["SecondaryButtonHoverBrush"] = "#3F3F46",
-        ["DangerBrush"] = "#FB7185",
-        ["DangerBackgroundBrush"] = "#4C0519",
-        ["DangerHoverBrush"] = "#881337",
-        ["DangerBorderBrush"] = "#9F1239",
-        ["TextPrimaryBrush"] = "#FAFAFA",
-        ["TextMutedBrush"] = "#A1A1AA",
-        ["WarningBgBrush"] = "#422006",
-        ["WarningBorderBrush"] = "#713F12",
-        ["WarningTitleBrush"] = "#FEF08A",
-        ["WarningTextBrush"] = "#FDE047"
-    };
-
     private static Dictionary<string, string> OceanPalette() => new()
     {
+        ["TopBarBrush"] = "#07101C",
         ["AppBackgroundBrush"] = "#0C1929",
         ["SidebarBrush"] = "#07101C",
         ["SidebarHoverBrush"] = "#132942",

@@ -4,50 +4,80 @@
     <Application.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
-        <!-- Paleta inicial (Tema Claro) - atualizada dinamicamente pelo ThemeManager -->
-        <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F1F5F9" />
-        <SolidColorBrush x:Key="SidebarBrush" Color="#0F172A" />
-        <SolidColorBrush x:Key="SidebarHoverBrush" Color="#1E293B" />
-        <SolidColorBrush x:Key="SidebarCardBrush" Color="#1E293B" />
-        <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="CardSubtleBrush" Color="#F8FAFC" />
-        <SolidColorBrush x:Key="BorderBrushLight" Color="#CBD5E1" />
-        <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="InputBorderBrush" Color="#94A3B8" />
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB" />
-        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#1D4ED8" />
-        <SolidColorBrush x:Key="SecondaryButtonBrush" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="SecondaryButtonHoverBrush" Color="#E2E8F0" />
-        <SolidColorBrush x:Key="DangerBrush" Color="#DC2626" />
-        <SolidColorBrush x:Key="DangerBackgroundBrush" Color="#FEF2F2" />
-        <SolidColorBrush x:Key="DangerHoverBrush" Color="#FEE2E2" />
-        <SolidColorBrush x:Key="DangerBorderBrush" Color="#FCA5A5" />
-        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
-        <SolidColorBrush x:Key="TextMutedBrush" Color="#475569" />
-        <SolidColorBrush x:Key="WarningBgBrush" Color="#FFFBEB" />
-        <SolidColorBrush x:Key="WarningBorderBrush" Color="#FDE68A" />
-        <SolidColorBrush x:Key="WarningTitleBrush" Color="#92400E" />
-        <SolidColorBrush x:Key="WarningTextBrush" Color="#B45309" />
+        <!-- Paleta inicial Obsidian (inspirada em clientes modernos) -->
+        <SolidColorBrush x:Key="TopBarBrush" Color="#0A0C0F" />
+        <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0B0E12" />
+        <SolidColorBrush x:Key="SidebarBrush" Color="#0E1116" />
+        <SolidColorBrush x:Key="SidebarHoverBrush" Color="#1B2029" />
+        <SolidColorBrush x:Key="SidebarCardBrush" Color="#151921" />
+        <SolidColorBrush x:Key="CardBrush" Color="#141820" />
+        <SolidColorBrush x:Key="CardSubtleBrush" Color="#1A1F2A" />
+        <SolidColorBrush x:Key="BorderBrushLight" Color="#242A36" />
+        <SolidColorBrush x:Key="InputBackgroundBrush" Color="#0D1016" />
+        <SolidColorBrush x:Key="InputBorderBrush" Color="#2E3545" />
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#FF6B2C" />
+        <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#E85A1E" />
+        <SolidColorBrush x:Key="SecondaryButtonBrush" Color="#1C212B" />
+        <SolidColorBrush x:Key="SecondaryButtonHoverBrush" Color="#282F3D" />
+        <SolidColorBrush x:Key="DangerBrush" Color="#FB7185" />
+        <SolidColorBrush x:Key="DangerBackgroundBrush" Color="#31121A" />
+        <SolidColorBrush x:Key="DangerHoverBrush" Color="#4C1926" />
+        <SolidColorBrush x:Key="DangerBorderBrush" Color="#6E2335" />
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3F4F6" />
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#9CA3AF" />
+        <SolidColorBrush x:Key="WarningBgBrush" Color="#291D0B" />
+        <SolidColorBrush x:Key="WarningBorderBrush" Color="#5C3D12" />
+        <SolidColorBrush x:Key="WarningTitleBrush" Color="#FCD34D" />
+        <SolidColorBrush x:Key="WarningTextBrush" Color="#FDE68A" />
 
-        <!-- Cartão padrão -->
+        <!-- Cartão moderno -->
         <Style x:Key="CardStyle" TargetType="Border">
             <Setter Property="Background" Value="{DynamicResource CardBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushLight}" />
             <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="CornerRadius" Value="10" />
-            <Setter Property="Padding" Value="16" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="18" />
             <Setter Property="Margin" Value="0,0,0,14" />
         </Style>
 
-        <!-- Botão de navegação na barra lateral (sempre alto contraste sobre fundo escuro) -->
+        <!-- Botão de ícone na barra superior -->
+        <Style x:Key="TopBarIconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#CBD5E1" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Width" Value="34" />
+            <Setter Property="Height" Value="32" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E2430" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botão de navegação lateral -->
         <Style x:Key="NavButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#E2E8F0" />
-            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Foreground" Value="#D1D5DB" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="FontWeight" Value="Medium" />
             <Setter Property="HorizontalContentAlignment" Value="Left" />
-            <Setter Property="Padding" Value="14,11" />
-            <Setter Property="Margin" Value="10,3" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Margin" Value="10,2" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
@@ -72,13 +102,13 @@
             </Setter>
         </Style>
 
-        <!-- Botão Primário (texto branco garantido em todos os temas) -->
+        <!-- Botão Primário -->
         <Style x:Key="PrimaryButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
             <Setter Property="Foreground" Value="#FFFFFF" />
             <Setter Property="FontWeight" Value="SemiBold" />
             <Setter Property="FontSize" Value="13" />
-            <Setter Property="Padding" Value="15,9" />
+            <Setter Property="Padding" Value="16,9" />
             <Setter Property="Margin" Value="0,0,8,8" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="Cursor" Value="Hand" />
@@ -87,7 +117,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Bd"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="7"
+                                CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
@@ -103,7 +133,7 @@
             </Setter>
         </Style>
 
-        <!-- Botão Secundário (contraste garantido em claro e escuro) -->
+        <!-- Botão Secundário -->
         <Style x:Key="SecondaryButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource SecondaryButtonBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -121,7 +151,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="7"
+                                CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
@@ -155,7 +185,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="7"
+                                CornerRadius="8"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center"
                                               VerticalAlignment="Center"
@@ -173,7 +203,7 @@
 
         <!-- Campos de texto -->
         <Style TargetType="TextBox">
-            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Padding" Value="10,8" />
             <Setter Property="Margin" Value="0,4,0,12" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -188,7 +218,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6">
+                                CornerRadius="7">
                             <ScrollViewer x:Name="PART_ContentHost" Margin="2" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -202,7 +232,7 @@
         </Style>
 
         <Style TargetType="PasswordBox">
-            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Padding" Value="10,8" />
             <Setter Property="Margin" Value="0,4,0,12" />
             <Setter Property="FontSize" Value="13" />
             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
@@ -217,7 +247,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6">
+                                CornerRadius="7">
                             <ScrollViewer x:Name="PART_ContentHost" Margin="2" />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -230,7 +260,6 @@
             </Setter>
         </Style>
 
-        <!-- ComboBox com contraste garantido no popup nativo do Windows -->
         <Style TargetType="ComboBox">
             <Setter Property="Foreground" Value="#0F172A" />
             <Setter Property="Background" Value="#FFFFFF" />

@@ -82,7 +82,7 @@ public partial class MainViewModel : ObservableObject
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "WMS");
 
-    [ObservableProperty] private string _selectedTheme = "Claro";
+    [ObservableProperty] private string _selectedTheme = "Obsidian";
     [ObservableProperty] private string _defaultExportDirectory = string.Empty;
     [ObservableProperty] private bool _autoCheckCompatibility = true;
     [ObservableProperty] private bool _minimizeToTrayOnLaunch;
@@ -90,6 +90,15 @@ public partial class MainViewModel : ObservableObject
     partial void OnSelectedThemeChanged(string value)
     {
         Services.ThemeManager.ApplyTheme(value);
+    }
+
+    [RelayCommand]
+    private void CycleTheme()
+    {
+        var themes = AvailableThemes;
+        var currentIndex = themes.ToList().IndexOf(SelectedTheme);
+        SelectedTheme = themes[(currentIndex + 1) % themes.Count];
+        SetStatus($"Tema alterado para '{SelectedTheme}'.");
     }
 
     public MainViewModel(
